@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Shaikh — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b12;
+  --surface: #0e1219;
+  --surface2: #141820;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8eaf0;
+  --muted: #6b7280;
+  --accent: #4f8ef7;
+  --accent2: #1de9b6;
+  --accent3: #f7934f;
+  --danger: #e74c3c;
+  --gang: #9b59b6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NOISE GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(8,11,18,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 48px 80px;
+  overflow: hidden;
+}
+
+/* Gradient orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.18;
+}
+.orb-1 { width: 600px; height: 600px; background: var(--accent); top: -100px; right: -100px; }
+.orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 0; left: -80px; }
+.orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 40%; }
+
+.hero-inner { position: relative; z-index: 1; max-width: 780px; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(79,142,247,0.1);
+  border: 1px solid rgba(79,142,247,0.25);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.dot-pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: dotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+h1 .line2 { color: var(--accent); display: block; }
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 540px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-sub strong { color: var(--text); font-weight: 500; }
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(79,142,247,0.35);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+/* ── STATS ROW ── */
+.stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 72px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.4s ease both;
+  flex-wrap: wrap;
+}
+
+.stat-item { }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* ── SECTION SHARED ── */
+section { padding: 100px 48px; position: relative; z-index: 1; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.section-sub { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.7; margin-bottom: 56px; }
+
+/* ── PROJECTS GRID ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.card-header {
+  padding: 28px 28px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.card-type {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.card-body { padding: 20px 28px 28px; flex: 1; display: flex; flex-direction: column; }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.card-links { display: flex; gap: 10px; }
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.card-link:hover { transform: translateY(-1px); }
+
+.link-primary { background: var(--accent); color: #fff; }
+.link-primary:hover { background: #6ba3f9; }
+.link-ghost { border: 1px solid var(--border); color: var(--muted); }
+.link-ghost:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+
+/* ── SKILLS ── */
+.skills-section { background: var(--surface); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.skill-group {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.skill-group-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.skill-pill {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.skill-pill:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-text p strong { color: var(--text); }
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.highlight-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.highlight-icon { font-size: 24px; flex-shrink: 0; }
+
+.highlight-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.highlight-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── CONTACT ── */
+.contact-section {
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+}
+
+.contact-email {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  margin: 24px 0 40px;
+  transition: opacity 0.2s;
+}
+
+.contact-email:hover { opacity: 0.75; }
+
+.social-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 24px 48px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  section { padding: 72px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  footer { padding: 20px 24px; }
+  .stats { gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sam<span>.</span></div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <div class="dot-pulse"></div>
+      Open to opportunities
+    </div>
+
+    <h1>
+      Sam Shaikh
+      <span class="line2">Developer &amp; Data Analyst</span>
+    </h1>
+
+    <p class="hero-sub">
+      Computer Science student at the <strong>University of Houston</strong> building data quality systems, interactive visualizations, and AI-powered tools. Passionate about <strong>automotive data</strong>, frontend development, and turning messy data into clean, trustworthy insights.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work ↓</a>
+      <a href="https://github.com/samshai5" target="_blank" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:sam.m.shaikh07@gmail.com" class="btn-ghost">Contact Me</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">11<span>k</span></div>
+        <div class="stat-label">Records audited</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">GitHub projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">28</div>
+        <div class="stat-label">OEMs analyzed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-in">Work</p>
+  <h2 class="section-title fade-in">Featured Projects</h2>
+  <p class="section-sub fade-in">A mix of data quality systems, AI-powered tools, and interactive frontend applications.</p>
+
+  <div class="projects-grid">
+
+    <!-- Crime Mapper -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(231,76,60,0.15);">🗺️</div>
+        <span class="card-type" style="background:rgba(231,76,60,0.12); color:#e74c3c;">Live Website</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Global Crime Mapper</div>
+        <p class="card-desc">Interactive world map visualizing crime hotspots across 22+ major cities. Features color-coded markers, heatmap toggle, city search with live suggestions, night mode, and proximity detection — built entirely in vanilla HTML/CSS/JS with Leaflet.js.</p>
+        <div class="card-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Leaflet.js</span><span class="tag">Data Viz</span>
+        </div>
+        <div class="card-links">
+          <a href="https://samshai5.github.io/global-crime-mapper" target="_blank" class="card-link link-primary">🌐 Live Demo</a>
+          <a href="https://github.com/samshai5/global-crime-mapper" target="_blank" class="card-link link-ghost">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trading -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(29,233,182,0.12);">📈</div>
+        <span class="card-type" style="background:rgba(29,233,182,0.1); color:#1de9b6;">AI / Python</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">AI Trading Signal Engine</div>
+        <p class="card-desc">Python engine that pulls real stock prices from Yahoo Finance, runs RSI, MACD, and moving average analysis, then generates scored BUY/SELL/HOLD signals with plain-English explanations. Includes live market & politics news with sentiment tagging.</p>
+        <div class="card-tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Yahoo Finance</span><span class="tag">NewsAPI</span><span class="tag">AI</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/samshai5/Trading" target="_blank" class="card-link link-primary">View Project</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snowflake DQ -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(79,142,247,0.12);">❄️</div>
+        <span class="card-type" style="background:rgba(79,142,247,0.1); color:#4f8ef7;">Data Quality</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Snowflake DQ Framework</div>
+        <p class="card-desc">Enterprise-grade data quality validation framework built in Snowflake SQL. Audited 11,914 vehicle records across 28 OEM manufacturers — identifying 69 missing Engine HP records and 1,036 suspicious MSRP placeholder values. Mirrors real Edmunds workflows.</p>
+        <div class="card-tags">
+          <span class="tag">Snowflake</span><span class="tag">SQL</span><span class="tag">OEM Data</span><span class="tag">Automotive</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/samshai5/snowflake-dq-project" target="_blank" class="card-link link-primary">View Project</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL DQ Engine -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(247,147,79,0.12);">🔍</div>
+        <span class="card-type" style="background:rgba(247,147,79,0.1); color:#f7934f;">SQL / Backend</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">SQL Data Quality Engine</div>
+        <p class="card-desc">Modular SQL rule engine validating vehicle inventory data across 5 DQ dimensions — completeness, uniqueness, validity, accuracy, and consistency. Built with intentional test data to verify rule coverage end-to-end. Compatible with SQLite, PostgreSQL, and Snowflake.</p>
+        <div class="card-tags">
+          <span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Data Governance</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/samshai5/sql-dq-engine" target="_blank" class="card-link link-primary">View Project</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DQ Dashboard -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(155,89,182,0.12);">📊</div>
+        <span class="card-type" style="background:rgba(155,89,182,0.1); color:#9b59b6;">Frontend</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Data Quality Dashboard</div>
+        <p class="card-desc">Browser-based reporting dashboard that visualizes SQL data quality rule results. Displays pass/fail indicators, failure detail tables, and remediation recommendations — making complex QA outputs readable for any stakeholder without database access.</p>
+        <div class="card-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Data Viz</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/samshai5/dq-dashboard" target="_blank" class="card-link link-primary">View Project</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <p class="section-label fade-in">Capabilities</p>
+  <h2 class="section-title fade-in">Skills &amp; Tech Stack</h2>
+  <p class="section-sub fade-in">Built across data engineering, frontend development, and automotive domain expertise.</p>
+
+  <div class="skills-grid">
+    <div class="skill-group fade-in">
+      <div class="skill-group-title"><span>🌐</span> Frontend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">HTML5</span><span class="skill-pill">CSS3</span><span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">TypeScript</span><span class="skill-pill">React</span><span class="skill-pill">Leaflet.js</span>
+        <span class="skill-pill">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title"><span>🗄️</span> Data &amp; Backend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span><span class="skill-pill">SQL</span><span class="skill-pill">Pandas</span>
+        <span class="skill-pill">Snowflake</span><span class="skill-pill">SQLite</span><span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">Data Quality</span><span class="skill-pill">DQLabs.ai</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title"><span>🚗</span> Automotive Data</div>
+      <div class="skill-pills">
+        <span class="skill-pill">OEM Data Research</span><span class="skill-pill">VIN Data</span>
+        <span class="skill-pill">Trim &amp; Options</span><span class="skill-pill">MSRP Validation</span>
+        <span class="skill-pill">Engine Data</span><span class="skill-pill">Make / Model Data</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title"><span>🛠️</span> Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Git / GitHub</span><span class="skill-pill">Google Sheets</span>
+        <span class="skill-pill">Microsoft Excel</span><span class="skill-pill">Google Gemini</span>
+        <span class="skill-pill">VS Code</span><span class="skill-pill">Jupyter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label fade-in">Background</p>
+  <h2 class="section-title fade-in">About Me</h2>
+
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm a <strong>Computer Science student at the University of Houston</strong> with 5+ years of professional experience in data entry, quality assurance, and operations management.</p>
+      <p>I didn't grow up being able to afford the cars I loved — so I spent countless nights watching POV drive videos on YouTube, learning every trim level, every spec, every option package. That passion shaped how I think about <strong>automotive data</strong>: the details matter, because for the consumer, those details are everything.</p>
+      <p>Today I build tools that make data <strong>trustworthy, readable, and useful</strong> — from SQL validation engines to interactive maps to AI trading signals.</p>
+    </div>
+
+    <div class="about-highlights fade-in">
+      <div class="highlight-item">
+        <div class="highlight-icon">🎓</div>
+        <div>
+          <div class="highlight-title">University of Houston</div>
+          <div class="highlight-desc">B.S. Computer Science — Expected December 2026</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🏢</div>
+        <div>
+          <div class="highlight-title">Operations Manager — Pick Quick LLC.</div>
+          <div class="highlight-desc">5+ years managing 500+ data points daily across inventory databases with attribute-level accuracy</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">📋</div>
+        <div>
+          <div class="highlight-title">GCP Certified — NIDA Clinical Trials</div>
+          <div class="highlight-desc">Data integrity, quality assurance, documentation standards — issued July 2025</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">📍</div>
+        <div>
+          <div class="highlight-title">Houston, Texas</div>
+          <div class="highlight-desc">Available for remote work — U.S. Citizen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <p class="section-label fade-in">Get In Touch</p>
+  <h2 class="section-title fade-in">Let's Work Together</h2>
+  <p class="section-sub fade-in" style="margin: 0 auto 0; text-align:center;">Open to data, frontend, and automotive data roles. Always happy to connect.</p>
+
+  <a href="mailto:sam.m.shaikh07@gmail.com" class="contact-email fade-in">sam.m.shaikh07@gmail.com</a>
+
+  <div class="social-links fade-in">
+    <a href="https://github.com/samshai5" target="_blank" class="btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="mailto:sam.m.shaikh07@gmail.com" class="btn-ghost">📧 Email</a>
+    <a href="tel:3467808032" class="btn-ghost">📞 346-780-8032</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Sam Shaikh — Houston, Texas</span>
+  <span style="color:var(--accent);">Built with HTML · CSS · JavaScript</span>
+</footer>
+
+<script>
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
